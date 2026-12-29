@@ -42,6 +42,12 @@ Skill 指导助手修改场景代码、检查画面和声音。命令行工具�
 | [十种火柴动物](https://github.com/Viyozc/stick-story-studio/releases/download/v1.0.0/zoo.mp4) | 12 秒 | 十种循环动作，无声 | [zoo](skills/stick-story-studio/assets/zoo) |
 | [看不见的牵引绳](https://github.com/Viyozc/stick-story-studio/releases/download/v1.0.0/leash.mp4) | 60 秒 | 绘景、互动、剪绳反转 | [案例拆解](skills/stick-story-studio/references/direction.md)，仅成片 |
 
+| [谁在操控谁](https://github.com/Viyozc/stick-story-studio/releases/download/v1.0.0/puppet.mp4) | [把眼罩织成桥](https://github.com/Viyozc/stick-story-studio/releases/download/v1.0.0/bridge.mp4) | [牵引绳](https://github.com/Viyozc/stick-story-studio/releases/download/v1.0.0/leash.mp4) |
+|---|---|---|
+| ![提线](media/puppet.jpg) | ![架桥](media/bridge.jpg) | ![碰爪](media/leash.jpg) |
+| **AI 提线木偶** | **最后一个人** | **五军争霸** |
+| ![人海](media/agents.jpg) | ![最后一个人](media/last.jpg) | ![骑兵](media/armies.jpg) |
+
 ![十种动物的动作设计](media/zoo.jpg)
 
 ## 本地运行

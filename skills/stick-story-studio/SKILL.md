@@ -27,6 +27,17 @@ Use [the production guide](references/production.md) for setup, scene contracts 
 | Cavalry and staged combat | armies | mount, fighter, duel |
 | Ten looping animal designs | zoo | draw, sheet, individual species |
 
+For fast shot checks, sample these times in seconds with preview --at.
+
+| Scene | Sample times | Inspect |
+|---|---|---|
+| puppet | 10.2 12.2 15 18.99 | Bird lands, threads break, silence in movement, reconnection |
+| bridge | 2.75 3.15 8.2 14 21 | Blindfold release, first plank, crossing and arrival |
+| agents | 2 6 9 17 21.8 | Tether endpoints, camera scale, rim of cliff and wide ending |
+| last | 18.4 19.9 24.16 25.7 27.4 28.2 30.6 35 | Rescue, release, refusal, turn, catch, attachment, fall, empty stage |
+| armies | 9.07 14.2 19.37 26.8 34.39 37.42 | Clash, volley, parry, ranks colliding, disarm, flag |
+| zoo | 0 0.75 1.5 2.25 2.958 3 | Extrema and seam of the three-second cycle |
+
 Copy only the closest starting point. Recompose poses, timing, props, score and staging for the specific brief. These are Python examples, not text-to-video models. For a new scene implement frame(n) using the documented contract. Avoid uploading private references. A scene may be rendered fully offline.
 
 ## Finish
