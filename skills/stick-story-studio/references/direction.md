@@ -1,34 +1,36 @@
-# 把寓意拍成动作
+# Tell the story through action
 
-先写出角色能做的两种选择，再决定观众何时看见代价。试着删掉最后的解释字幕。如果余下的动作无法区分主动选择与被迫服从，就需要补表演。
+Write down the two choices the protagonist can make. Decide when viewers should see the cost. Remove the closing explanation. If the remaining action could mean either consent or coercion, give the character a visible chance to refuse.
 
-## 六个可迁移的镜头设计
+[简体中文](direction.zh-CN.md)
 
-| 案例 | 观众需要看懂什么 | 拍法与常见误读 |
+## Six staging techniques
+
+| Film | What viewers should understand | How to show it |
 |---|---|---|
-| 把眼罩织成桥 | 同一种物件可以阻碍人，也可以帮助人 | 保留红色和运动方向，让一块布离开眼睛、落到脚下。随后才扩展到整排。 |
-| 谁在操控谁 | 注意力被反复夺走 | 在提示音和提线收紧之间建立规律。小鸟落手时中断规律，再让同一个音色复现。 |
-| AI 提线木偶 | 个人动作受同一力量驱动 | 先显示线的两端，再沿队列拉远。远处的颜色分组比单人表情更重要。 |
-| 最后一个人 | 他明知代价仍选择接线 | 拉住前人，失手，推开奖励，走远，回身追线。静止只能传达等待。 |
-| 五军争霸 | 哪方改变了局面 | 旗色和轮廓先建立双方身份。出招前留预备动作，交锋后给出失衡、落旗或撤退。模型拟人化胜负属于虚构。 |
-| 看不见的牵引绳 | 外在规则已经变成习惯 | 前半段只跟狗。猫的出场打破循环，先碰鼻再剪绳。观众必须看见狗能走出去，才会在它主动回圈时感到遗憾。 |
+| A Bridge of Blindfolds | The same object can hinder or help. | Follow one red strip from a face to the ground. Keep its color and direction consistent, then repeat the action across the crowd. |
+| Who Pulls the Strings? | A notification keeps reclaiming attention. | Pair the chime with the strings tightening. Break the pattern when a bird lands on the hand. Bring back the same chime. |
+| AI Puppeteers | A common force drives individual movements. | Show both ends of a thread, then pull back along a column. Color groups carry more information than faces at a distance. |
+| The Last One | The survivor understands the danger and reconnects anyway. | Show the failed rescue, the rejected reward and the walk away. Have the survivor turn and chase the retreating plug. A pause alone can look like waiting. |
+| Five Armies | A particular move turns the battle. | Establish each side through banners and silhouettes. Show the windup, then a stumble, a falling flag or a retreat. The model rivalry is fictional. |
+| The Invisible Leash | A habit outlives the rule that created it. | Follow the dog alone until the cat interrupts the routine. Let them touch noses before the cut. Show that escape is possible before the dog returns to the circle. |
 
-## 60 秒案例拆解
+## A 60-second example
 
-| 时间 | 画面与调度 | 声音与审片问题 |
+| Time | Action and framing | Sound and review |
 |---|---|---|
-| 0–8 秒 | 狗追蝴蝶，巨手落下项圈 | 先建立自由奔跑的旋律。绳结和项圈是否能同时看到？ |
-| 8–16 秒 | 数次冲刺失败，尝试的间隔缩短 | 让勒紧声与落地声分开。第一次撞击能否看清？ |
-| 16–28 秒 | 骨头奖励、环形足迹、加冕 | 每次奖励重复同一音型。此时避免露出其他狗的断绳。 |
-| 28–38 秒 | 猫跑近、碰鼻、剪绳、跳出圈，伸爪邀请 | 减少打击声，让轻触和剪刀声有区别。猫越过狗时别遮住它。 |
-| 38–49 秒 | 狗试探、短促回忆、邻犬得奖、重新奔跑 | 闪回用过去的镜头，防止观众误以为绳子接回去了。 |
-| 49–56 秒 | 项圈和木桩各留半截绳，再拉到群体 | 近景至少容纳一次视线往返。缩小后能否认出同样的运动？ |
-| 56–60 秒 | 山顶、猫和开场的蝴蝶 | 保留远处脚步声，留出余韵。 |
+| 0–8 s | A dog chases a butterfly. A giant hand lowers a collar. | Establish a melody for running free. Can we see the knot and the collar together? |
+| 8–16 s | Each failed sprint comes sooner than the last. | Separate the snap of the leash from the landing. Can we read the first impact? |
+| 16–28 s | Bones accumulate, a circular path appears and the dog earns a crown. | Repeat a short motif with each reward. Keep the other broken leashes out of sight. |
+| 28–38 s | The cat approaches, touches noses, cuts the leash, jumps outside and offers a paw. | Thin out the percussion so the touch and the snip sound distinct. Keep both silhouettes readable during the leap. |
+| 38–49 s | The dog tests the boundary, remembers a fall, sees another dog rewarded and runs again. | Reuse a shot from the past for the flashback. A newly drawn taut line can suggest the leash has reconnected. |
+| 49–56 s | Frame the broken ends at the collar and the post, then pull back to the crowd. | Allow time for the eye to travel between the ends. Can viewers recognize the motion in the wide shot? |
+| 56–60 s | The cat meets the butterfly from the opening on a hilltop. | Leave the distant footfalls audible as the music fades. |
 
-## 复用分镜表
+## Reusable shot list
 
-每行只写一个动作。把镜头的结束状态当作下一镜的起点。
+Give each row one action. Use the end state of one shot as the start of the next.
 
-| 入点与出点 | 景别及视线 | 可见动作 | 道具归属变化 | 观众新增信息 | 声音 | 待核实帧 |
+| In and out | Framing and eyeline | Visible action | Prop ownership | New information | Audio | Frames to inspect |
 |---|---|---|---|---|---|---|
-| 例 32.3–33.1 秒 | 双人近景，猫向右 | 合剪，线头分离 | 一端随狗，一端留桩 | 狗已可离开 | 一声短剪响 | 合剪前、接触、分离后 |
+| 32.3–33.1 s | Tight two-shot, cat facing right | Scissors close and rope separates | One end follows the dog, the other stays on the post | The dog can leave | One short snip | Before contact, contact, separation |

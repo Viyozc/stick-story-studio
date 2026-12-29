@@ -1,58 +1,62 @@
-# Stick Story Studio · 火柴故事工坊
+# Stick Story Studio
 
-**用动作讲清一个选择，用最后一个镜头改变观众对整个故事的理解。**
+[简体中文](README.zh-CN.md) · [Download the skill](https://github.com/Viyozc/stick-story-studio/releases/download/v1.1.0/stick-story-studio.zip) · [Seven short films](#film-gallery) · [Director’s guide](skills/stick-story-studio/references/direction.md) · [Review checklist](skills/stick-story-studio/references/review.md)
 
-一套面向 Codex 的动画制作 Skill，包含 6 个可以直接修改的 Python 场景、7 部短片和一套从分镜到审片的工作方法。也可以在命令行独立渲染。模板在本地运行，无需模型 API 密钥。
+Turn an idea into a wordless animated short with Codex. Start with one of six editable Python scenes, plan the shots, animate the characters, add sound and review the finished MP4. The renderer runs locally without an API key.
 
-[English guide](README.en.md) · [下载 Skill 和全部视频](https://github.com/Viyozc/stick-story-studio/releases/tag/v1.0.0) · [导演手册](skills/stick-story-studio/references/direction.md) · [交叉审片](skills/stick-story-studio/references/review.md)
+![A phone pulls strings, a survivor jumps for a tether, and a cat cuts a leash](media/demo.gif)
 
-![提线断开、回头抢线、猫咪剪绳三段动画对比](media/demo.gif)
+Three films use a string to tell different stories. On the left, a notification takes control. In the middle, the last survivor jumps to grab the tether. On the right, a cat cuts a dog free.
 
-三个故事都在拍一根线。左边是通知声让人重新受控，中间是人主动追回接头，右边是猫帮狗剪断束缚。同一件道具可以有三种完全不同的含义。
+## Install in Codex
 
-## 安装
+Send this prompt to Codex.
 
-在 Codex 里发送下面这句话。
+> Use $skill-installer to install https://github.com/Viyozc/stick-story-studio/tree/v1.1.0/skills/stick-story-studio
 
-> 请使用 $skill-installer 安装 https://github.com/Viyozc/stick-story-studio/tree/v1.0.0/skills/stick-story-studio
+Alternatively, extract [stick-story-studio.zip](https://github.com/Viyozc/stick-story-studio/releases/download/v1.1.0/stick-story-studio.zip) into `~/.codex/skills/`. Restart Codex after installation. Scripts and storyboards need only the skill. To render a video, install the [local dependencies](#render-locally).
 
-也可以从 [Release](https://github.com/Viyozc/stick-story-studio/releases/tag/v1.0.0) 下载 stick-story-studio.zip，将其中的 stick-story-studio 文件夹放入 ~/.codex/skills/，重启 Codex。制作脚本和分镜只需 Skill，输出视频还需安装下方依赖。
+## Try it
 
-## 三个可以直接试的请求
+**Write a storyboard**
 
-> 用 $stick-story-studio 写一个关于“忙碌与进步”的 30 秒无对白寓言。主角是两只火柴动物。只输出带时间码的分镜，不制作视频。
+> Use $stick-story-studio to write a 30-second fable about two animals confusing busyness with progress. Give me a timed storyboard only.
 
-> 用 $stick-story-studio 基于 last 模板，把黄围巾回头接线的瞬间改成他主动剪线。先给我 24–30 秒预览和关键帧对照图。
+**Revise a shot**
 
-> 用 $stick-story-studio 做一个 22 秒竖屏动画。人群跟着地上的箭头原地绕圈，一名孩子捡起箭头把它折成纸飞机。输出 MP4，静音复核故事，列出实际修过的问题。
+> Use $stick-story-studio and the last template. Have the character in the yellow scarf cut the tether instead of catching it. Show me a preview of seconds 24–30 and a contact sheet.
 
-Skill 指导助手修改场景代码、检查画面和声音。命令行工具负责渲染已有代码，不能单独把任意文字自动变成新故事。
+**Make a film**
 
-## 作品与源码
+> Use $stick-story-studio to make a 22-second vertical short. A crowd follows arrows in circles until a child picks one up and folds it into a paper plane. Render the MP4, review it on mute and describe the fixes you made.
 
-点击片名下载完整 MP4。发布版为节省带宽缩小了画面，保留全部时长。五军和模型形象属于虚构演绎。
+Codex can change the underlying scene code for new stories. The command-line tool renders the code you give it.
 
-| 示例 | 时长 | 重点 | 可编辑场景 |
+## Film gallery
+
+Select a title to download the complete film at reduced resolution. The model battles are fictional.
+
+| Film | Length | What to look for | Editable scene |
 |---|---:|---|---|
-| [把眼罩织成桥](https://github.com/Viyozc/stick-story-studio/releases/download/v1.0.0/bridge.mp4) | 22 秒 | 道具变形、群体响应 | [bridge](skills/stick-story-studio/assets/bridge) |
-| [谁在操控谁](https://github.com/Viyozc/stick-story-studio/releases/download/v1.0.0/puppet.mp4) | 22 秒 | 亲密动作和声音回环 | [puppet](skills/stick-story-studio/assets/puppet) |
-| [AI 提线木偶](https://github.com/Viyozc/stick-story-studio/releases/download/v1.0.0/agents.mp4) | 22 秒 | 千人场面的远近调度 | [agents](skills/stick-story-studio/assets/agents) |
-| [最后一个人](https://github.com/Viyozc/stick-story-studio/releases/download/v1.0.0/last.mp4) | 36 秒 | 拉手、拒绝、反悔 | [last](skills/stick-story-studio/assets/last) |
-| [五军争霸](https://github.com/Viyozc/stick-story-studio/releases/download/v1.0.0/armies.mp4) | 42 秒 | 马匹、阵型和武器接触 | [armies](skills/stick-story-studio/assets/armies) |
-| [十种火柴动物](https://github.com/Viyozc/stick-story-studio/releases/download/v1.0.0/zoo.mp4) | 12 秒 | 十种循环动作，无声 | [zoo](skills/stick-story-studio/assets/zoo) |
-| [看不见的牵引绳](https://github.com/Viyozc/stick-story-studio/releases/download/v1.0.0/leash.mp4) | 60 秒 | 绘景、互动、剪绳反转 | [案例拆解](skills/stick-story-studio/references/direction.md)，仅成片 |
+| [A Bridge of Blindfolds](https://github.com/Viyozc/stick-story-studio/releases/download/v1.1.0/bridge.mp4) | 22 s | A prop changes purpose as the crowd joins in | [bridge](skills/stick-story-studio/assets/bridge) |
+| [Who Pulls the Strings?](https://github.com/Viyozc/stick-story-studio/releases/download/v1.1.0/puppet.mp4) | 22 s | A recurring sound changes the character’s behavior | [puppet](skills/stick-story-studio/assets/puppet) |
+| [AI Puppeteers](https://github.com/Viyozc/stick-story-studio/releases/download/v1.1.0/agents.mp4) | 22 s | Staging a crowd at different distances | [agents](skills/stick-story-studio/assets/agents) |
+| [The Last One](https://github.com/Viyozc/stick-story-studio/releases/download/v1.1.0/last.mp4) | 36 s | A failed rescue and a change of heart | [last](skills/stick-story-studio/assets/last) |
+| [Five Armies](https://github.com/Viyozc/stick-story-studio/releases/download/v1.1.0/armies.mp4) | 42 s | Cavalry, formations and weapon contact | [armies](skills/stick-story-studio/assets/armies) |
+| [Ten Animal Loops](https://github.com/Viyozc/stick-story-studio/releases/download/v1.1.0/zoo.mp4) | 12 s | Ten silent three-second cycles | [zoo](skills/stick-story-studio/assets/zoo) |
+| [The Invisible Leash](https://github.com/Viyozc/stick-story-studio/releases/download/v1.1.0/leash.mp4) | 60 s | Painted landscapes and a reveal | [Case study only](skills/stick-story-studio/references/direction.md) |
 
-| [谁在操控谁](https://github.com/Viyozc/stick-story-studio/releases/download/v1.0.0/puppet.mp4) | [把眼罩织成桥](https://github.com/Viyozc/stick-story-studio/releases/download/v1.0.0/bridge.mp4) | [牵引绳](https://github.com/Viyozc/stick-story-studio/releases/download/v1.0.0/leash.mp4) |
+| Who Pulls the Strings? | A Bridge of Blindfolds | The Invisible Leash |
 |---|---|---|
-| ![提线](media/puppet.jpg) | ![架桥](media/bridge.jpg) | ![碰爪](media/leash.jpg) |
-| **AI 提线木偶** | **最后一个人** | **五军争霸** |
-| ![人海](media/agents.jpg) | ![最后一个人](media/last.jpg) | ![骑兵](media/armies.jpg) |
+| ![The puppet](media/puppet.jpg) | ![The bridge](media/bridge.jpg) | ![The cat and dog](media/leash.jpg) |
+| **AI Puppeteers** | **The Last One** | **Five Armies** |
+| ![The crowd](media/agents.jpg) | ![The final survivor](media/last.jpg) | ![The cavalry](media/armies.jpg) |
 
-![十种动物的动作设计](media/zoo.jpg)
+![Ten animal loops with English labels](media/zoo.jpg)
 
-## 本地运行
+## Render locally
 
-需要 Python 3.10+、Cairo、FFmpeg 和 ffprobe。动物图鉴及五军需要中文字体。以下示例适用于 macOS 或 Linux 的 POSIX shell。
+Use Python 3.10+, Cairo, FFmpeg and ffprobe. Run the following in a POSIX shell. Choose the dependency commands for your platform.
 
 ```sh
 git clone https://github.com/Viyozc/stick-story-studio.git
@@ -62,8 +66,8 @@ cd stick-story-studio
 brew install cairo ffmpeg
 export DYLD_FALLBACK_LIBRARY_PATH="$(brew --prefix)/lib:${DYLD_FALLBACK_LIBRARY_PATH:-/usr/local/lib:/usr/lib}"
 
-# Debian / Ubuntu 请用此行替代上面两行
-# sudo apt-get install python3-venv libcairo2 ffmpeg fonts-noto-cjk
+# Debian or Ubuntu alternative
+# sudo apt-get install python3-venv libcairo2 ffmpeg fonts-dejavu-core
 
 python3 -m venv .venv
 . .venv/bin/activate
@@ -78,10 +82,12 @@ python "$studio" render output/my-story --out output/final.mp4
 python "$studio" check output/final.mp4
 ```
 
-打开 output/my-story/film.py 的 leads() 改动作，修改 music.py 的触发时间同步音效。文件名已存在时工具会停止，迭代时换一个输出名。只运行可信的场景代码。查看[渲染接口与参数](skills/stick-story-studio/references/production.md)。
+Edit `leads()` in `output/my-story/film.py` to change the character’s actions. Adjust cue times in `music.py` to keep the score in sync. Use a fresh output name for each revision. Run only trusted scenes since the CLI executes Python locally.
 
-## 贡献与授权
+**Language** · English is the default for the guides and on-screen text. To render Chinese captions in `armies` or `zoo`, set `STICK_LANG=zh` and install a CJK font. See [production notes](skills/stick-story-studio/references/production.md) for font selection and custom soundtracks.
 
-提交新模板时附带 scene.json、film.py、关键动作秒数和素材来源。将模板加入 tests/smoke.py 后运行 `python tests/smoke.py`。请勿提交临时渲染目录、未授权素材或个人配置。
+## Contributing and licensing
 
-代码、文档和六套模板采用 [MIT](LICENSE)。media/ 下的预览及 Release 中的示例影片供观看、下载和学习，未附带单独的转载或商用授权。相关名称及商标归各自权利人所有。本项目与片中提及的模型厂商无隶属关系。
+For a new scene, include `scene.json`, `film.py`, key action times and asset credits. Add it to `tests/smoke.py` and run `python tests/smoke.py`. Keep private settings and temporary renders out of commits.
+
+The [MIT license](LICENSE) covers the code, documentation and editable templates. Gallery images and release videos are for viewing, downloading and study. No separate redistribution or commercial license is granted for those media. Trademarks belong to their respective owners. The project is independent of the companies depicted.

@@ -80,8 +80,24 @@ O = "ff9741"
 M = "35b593"
 B = "568cdd"
 Y = "ffbe32"
-names = "小狗 小猫 兔子 狐狸 熊猫 小鹿 大象 狮子 猴子 企鹅".split()
-acts = "摇尾 逗线 蹦跳 回眸 啃竹 戏蝶 喷水 咆哮 荡藤 滑冰".split()
+CHINESE = os.getenv("STICK_LANG", "en").lower().startswith("zh")
+if CHINESE:
+    names = "小狗 小猫 兔子 狐狸 熊猫 小鹿 大象 狮子 猴子 企鹅".split()
+    acts = "摇尾 逗线 蹦跳 回眸 啃竹 戏蝶 喷水 咆哮 荡藤 滑冰".split()
+else:
+    names = "Dog Cat Rabbit Fox Panda Deer Elephant Lion Monkey Penguin".split()
+    acts = [
+        "Tail wag",
+        "Yarn play",
+        "Hop",
+        "Glance back",
+        "Bamboo snack",
+        "Butterfly chase",
+        "Spray",
+        "Roar",
+        "Vine swing",
+        "Skate",
+    ]
 tags = "dog cat rabbit fox panda deer elephant lion monkey penguin".split()
 accent = [
     "f45548",
@@ -519,9 +535,17 @@ def draw(j, n, clean=False, z=2):
         c.move_to(22, 34)
         c.show_text("%02d" % (i + 1))
         at(160, 308)
-        c.scale(1 / 3, 1 / 3)
-        c.set_source_surface(textsurf(names[i] + " · " + acts[i], 23, K), -255, -55)
-        c.paint()
+        title = names[i] + " · " + acts[i]
+        if CHINESE:
+            c.scale(1 / 3, 1 / 3)
+            c.set_source_surface(textsurf(title, 23, K), -255, -55)
+            c.paint()
+        else:
+            c.set_font_size(21)
+            ext = c.text_extents(title)
+            c.move_to(-ext[0] - ext[2] / 2, -ext[1] - ext[3] / 2)
+            color(K)
+            c.show_text(title)
         c.restore()
     funcs[j]()
     buf = io.BytesIO()

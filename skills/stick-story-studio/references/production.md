@@ -23,7 +23,7 @@ python "$studio" render "$work/scene" --out "$work/film.mp4"
 python "$studio" check "$work/film.mp4"
 ```
 
-A temporary directory is for trials. Use a durable user workspace for delivery. Existing scenes and outputs are protected. Choose a new version when iterating. For zoo and armies set STICK_FONT to a CJK font file if the platform defaults are missing. No fonts are distributed.
+A temporary directory is for trials. Use a durable user workspace for delivery. Existing scenes and outputs are protected. Choose a new version when iterating. The zoo and armies templates default to English. Prefix a preview or render command with STICK_LANG=zh to use Chinese labels. For Chinese, set STICK_FONT to a CJK font file if the platform defaults are missing. No fonts are distributed.
 
 ## Scene contract
 

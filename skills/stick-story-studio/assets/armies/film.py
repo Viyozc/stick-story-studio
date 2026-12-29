@@ -131,11 +131,34 @@ def glyph(s, size, h):
     return ca.ImageSurface.create_from_png(buf)
 
 
+ENGLISH = {
+    "五 军 争 霸": "FIVE ARMIES",
+    "谁能夺下天下第一旗": "Who will claim the banner?",
+    "长枪突阵": "The Lancers Charge",
+    "刀骑破枪阵": "Cavalry Breaks the Line",
+    "万箭齐发": "A Storm of Arrows",
+    "弓骑破盾阵": "The Shield Wall Falls",
+    "快剑截羽": "Steel Meets Arrows",
+    "玄甲突围": "The Breakthrough",
+    "决战虎牢关": "Battle of Hulao Pass",
+    "刀剑争锋": "Blade Against Blade",
+    "一招定胜负": "The Decisive Blow",
+    "一 统 五 军": "ONE VICTOR",
+    "赤旗登关": "The Red Banner Rises",
+}
+CHINESE = os.getenv("STICK_LANG", "en").lower().startswith("zh")
+
+
 def label(x, y, s, size, h=ivory, a=1):
+    if not CHINESE:
+        s = ENGLISH.get(s, s)
     if s.isascii():
         c.select_font_face("Helvetica", 0, 1)
         c.set_font_size(size)
         ext = c.text_extents(s)
+        if ext[2] > 700:
+            c.set_font_size(size * 700 / ext[2])
+            ext = c.text_extents(s)
         c.move_to(x - ext[2] / 2 - ext[0], y - ext[3] / 2 - ext[1])
         color(h, a)
         c.show_text(s)
@@ -184,7 +207,14 @@ def flag(x, y, i, z=1, side=1, words=True, tilt=0):
     L(gold, 2, (-40, -40), (40, -40), (40, 40), (-40, 40), (-40, -40))
     c.restore()
     if words:
-        label(74 * side, 100, ["深", "智", "星", "玄", "赤"][i], 52)
+        label(
+            74 * side,
+            100,
+            ["深", "智", "星", "玄", "赤"][i]
+            if CHINESE
+            else ["I", "II", "III", "IV", "V"][i],
+            52 if CHINESE else 36,
+        )
         label(74 * side, 178, names[i], min(29, 182 / len(names[i])))
     c.restore()
 

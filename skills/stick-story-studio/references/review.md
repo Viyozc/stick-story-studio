@@ -1,19 +1,29 @@
-# 交叉审片与交付
+# Cross-review and delivery
 
-先给审片者同一版成片。需要独立意见时，先隐藏寓意说明和其他人的结论。仅在任务允许且工具支持时，安排独立评审。单人分两轮检查时明确标为自审。
+[简体中文](review.zh-CN.md)
 
-**编剧轮**　静音看完，写下角色想要什么、付出什么、在哪一刻有机会拒绝。记录自己第一次推断出结局的时间。如果结局提前泄露，检查远景的背景道具。如果主角显得无知，检查他能否看见前人的后果。
+Give reviewers the same cut. For independent feedback, withhold the intended message and prior comments until each reviewer has responded. Use separate reviewers only when authorized and available. Label two passes by one person as self-review.
 
-**导演轮**　正常速度播放，再逐帧检查抓握、松手、触地、剪断、转身和遮挡。检查群体是否同步得像贴图，远景是否有闪烁，画面边缘是否截断角色。把同一个手机尺寸的画面交给两轮评审。
+## Story pass
 
-**声音轮**　试听实际导出。用耳机和小音量各听一次。奖励提示音应能辨认，不能盖住关键动作。缩减配器比不断提高音效电平更容易留下空间。没有试听条件时写明仅完成技术检查。
+Watch on mute at phone size. Write down what the character wants, what it costs and when they could refuse. Record the first moment you guessed the ending. If the reveal arrives early, check props in wide shots. If a choice looks uninformed, check whether the protagonist can see the consequences for others.
 
-**修改闭环**　每条意见写成“时间段 → 看到的事实 → 可能误读 → 修改 → 同时段复核结果”。优先修复因果不清、角色瞬移、道具穿帮，再打磨材质。保留旧版。镜头变更后重新检查前后剪辑和音轨。
+## Direction pass
+
+Play the same cut at the same size and normal speed. Then step through grabs, releases, landings, cuts, turns and occlusions. Check for synchronized crowds that look stamped on, flicker in distant rows and accidental cropping near the edges.
+
+## Sound pass
+
+Listen to the exported file on headphones and at low volume. Keep reward cues recognizable without masking the main action. Thin out the score before boosting effects. If playback is unavailable, report the technical checks and leave listening quality unverified.
+
+## Revision pass
+
+Log the time range, visible evidence, possible misreading, change and result at the same timecode. Fix unclear causality, jumps in position and prop continuity before surface details. Keep the previous cut and recheck adjacent edits and audio after a timing change.
 
 ```sh
-# Inspect decoded frames around a contact in the actual export.
+# Inspect decoded frames around contact in the actual export.
 ffmpeg -v error -ss 12.0 -i film.mp4 -t 0.6 -vf 'fps=15,scale=210:-2,tile=3x3' -frames:v 1 contact.jpg
 ffmpeg -hide_banner -i film.mp4 -af volumedetect -f null -
 ```
 
-报告实际审核范围。通过解码、抽帧、完整观看是三件不同的事。发布前核对引用素材、音乐、字体、商标、隐私和目标仓库。不要把参考原片、个人路径、环境变量、生成任务的私有续作文件打进发行包。
+Distinguish decoding, spot checks and full playback in the report. Before publication, verify rights to references, music, fonts and marks, check privacy and confirm the destination. Exclude private references, machine-specific paths, environment values and private files used to extend generated tracks.

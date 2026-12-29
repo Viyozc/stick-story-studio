@@ -2,6 +2,7 @@
 
 from pathlib import Path
 import subprocess as sp
+import os
 import sys
 from tempfile import TemporaryDirectory
 
@@ -49,3 +50,16 @@ with TemporaryDirectory() as tmp:
         "--out",
         scene / "dub.mp4",
     )
+
+# Exercise the optional Chinese labels independently of the English default.
+with TemporaryDirectory() as tmp:
+    os.environ["STICK_LANG"] = "zh"
+    for name in ("armies", "zoo"):
+        run(
+            "preview",
+            CLI.parents[1] / "assets" / name,
+            "--out",
+            Path(tmp) / (name + ".png"),
+            "--at",
+            "1",
+        )
