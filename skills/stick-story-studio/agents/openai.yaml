@@ -1,0 +1,4 @@
+interface:
+  display_name: "Stick Story Studio"
+  short_description: "Plan, animate and review wordless stick-figure films"
+  default_prompt: "Use $stick-story-studio to turn my idea into a wordless animated short with a visual payoff and a tested MP4."
